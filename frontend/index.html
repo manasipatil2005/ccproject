@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Manager — Frontend</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Task Manager</h1>
+
+    <section id="auth" class="card" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">Register / Login</h2>
+      <form id="auth-form">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="email@example.com" required />
+
+        <label for="password">Password</label>
+        <input id="password" placeholder="password" type="password" required />
+
+        <div class="buttons">
+          <button id="btn-register" type="button" class="btn">Register</button>
+          <button id="btn-login" type="button" class="btn primary">Login</button>
+        </div>
+      </form>
+      <div id="auth-result" role="status" aria-live="polite" class="sr-only"></div>
+    </section>
+
+    <section id="tasks-section" class="card" hidden aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Your Tasks</h2>
+      <form id="task-form">
+        <label for="title">Title</label>
+        <input id="title" placeholder="Title" required />
+
+        <label for="description">Description</label>
+        <input id="description" placeholder="Description" />
+
+        <button type="submit" class="btn primary">Create Task</button>
+      </form>
+      <div id="tasks-container">
+        <p id="empty-tasks" class="muted">No tasks yet</p>
+        <ul id="tasks-list" aria-live="polite"></ul>
+      </div>
+      <div class="actions"><button id="btn-logout" class="btn">Logout</button></div>
+    </section>
+  </main>
+  <div id="spinner" hidden aria-hidden="true"></div>
+  <!-- Firebase (compat) SDKs for client-side auth -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+  <link rel="preload" href="app.js" as="script">
+  <script src="app.js" defer></script>
+</body>
+</html>
